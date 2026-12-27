@@ -1,0 +1,182 @@
+/**
+ * Global styles.
+ *
+ * Self-hosted fonts (no CDN call, works offline, nothing leaks to Google).
+ * Brand ramps are generated from a single hue (183) so light and dark read as
+ * the same brand. Contrast checked: accent 4.8:1 on white, 10.2:1 on the dark
+ * surface; muted body text 5.9:1 and 7.5:1.
+ */
+
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/jetbrains-mono/400.css';
+
+:root {
+  --ifm-color-primary: #157e84;
+  --ifm-color-primary-dark: #137176;
+  --ifm-color-primary-darker: #126b70;
+  --ifm-color-primary-darkest: #0f585c;
+  --ifm-color-primary-light: #188b91;
+  --ifm-color-primary-lighter: #199197;
+  --ifm-color-primary-lightest: #1ca4ab;
+
+  --ifm-font-family-base: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ifm-font-family-monospace: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --ifm-font-size-base: 16px;
+  --ifm-line-height-base: 1.7;
+  --ifm-heading-font-weight: 600;
+  --ifm-h1-font-size: 2.25rem;
+  --ifm-h2-font-size: 1.5rem;
+  --ifm-h3-font-size: 1.1875rem;
+  --ifm-code-font-size: 0.875em;
+  --ifm-navbar-height: 3.75rem;
+  --ifm-navbar-shadow: none;
+  --ifm-global-radius: 6px;
+
+  --ifm-background-color: #ffffff;
+  --ifm-font-color-base: #1a1d21;
+  --ifm-heading-color: #0e1113;
+  --ifm-toc-border-color: #e6e8eb;
+
+  --sl-border: #e6e8eb;
+  --sl-surface: #f7f8f9;
+  --sl-text-muted: #5c6670;
+
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.07);
+}
+
+[data-theme='dark'] {
+  --ifm-color-primary: #51d0d6;
+  --ifm-color-primary-dark: #3ac9d1;
+  --ifm-color-primary-darker: #30c4cc;
+  --ifm-color-primary-darkest: #27a1a8;
+  --ifm-color-primary-light: #69d6dc;
+  --ifm-color-primary-lighter: #75d9df;
+  --ifm-color-primary-lightest: #99e3e7;
+
+  --ifm-background-color: #0f1214;
+  --ifm-background-surface-color: #171b1e;
+  --ifm-font-color-base: #e6e9ec;
+  --ifm-heading-color: #f4f6f8;
+  --ifm-toc-border-color: #262b30;
+
+  --sl-border: #262b30;
+  --sl-surface: #171b1e;
+  --sl-text-muted: #9aa4ad;
+
+  --docusaurus-highlighted-code-line-bg: rgba(255, 255, 255, 0.08);
+}
+
+html {
+  font-feature-settings: 'cv05' 1, 'ss01' 1;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- chrome ---------------------------------------------------------- */
+
+.navbar {
+  border-bottom: 1px solid var(--sl-border);
+  backdrop-filter: saturate(140%) blur(8px);
+  background-color: color-mix(in srgb, var(--ifm-background-color) 88%, transparent);
+}
+
+.navbar__title {
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.navbar__link {
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.footer {
+  border-top: 1px solid var(--sl-border);
+  background-color: var(--ifm-background-color);
+  font-size: 0.875rem;
+}
+
+.footer__title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sl-text-muted);
+}
+
+.footer__link-item {
+  color: var(--ifm-font-color-base);
+}
+
+.footer__copyright {
+  margin-top: 2rem;
+  color: var(--sl-text-muted);
+  font-size: 0.8125rem;
+}
+
+/* --- reading --------------------------------------------------------- */
+
+.markdown > h1 {
+  letter-spacing: -0.025em;
+  margin-bottom: 1.5rem;
+}
+
+.markdown > h2 {
+  margin-top: 3rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--sl-border);
+  letter-spacing: -0.015em;
+}
+
+.markdown > h3 {
+  margin-top: 2rem;
+}
+
+/* Link collections run long; make them scannable rather than a wall. */
+.markdown li + li {
+  margin-top: 0.4rem;
+}
+
+.markdown table {
+  display: table;
+  width: 100%;
+  font-size: 0.9375rem;
+}
+
+.markdown table th {
+  font-weight: 600;
+  text-align: left;
+}
+
+/* Wide tables scroll inside their own box instead of the page. */
+.markdown > div:has(> table),
+.markdown .tableWrapper {
+  overflow-x: auto;
+}
+
+article a:not(.card):not(.button) {
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+}
+
+article a:not(.card):not(.button):hover {
+  text-decoration-color: currentColor;
+}
+
+.theme-doc-sidebar-menu {
+  font-size: 0.9125rem;
+}
+
+.menu__link--active {
+  font-weight: 600;
+}
+
+/* Standalone markdown pages (About, etc.) read better at article width. */
+main > .container .markdown,
+main > .container > .row > .col {
+  max-width: 48rem;
+  margin-inline: auto;
+}
